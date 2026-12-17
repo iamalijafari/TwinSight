@@ -1,77 +1,38 @@
-# TwinSight — تیم BridgeX
+# TwinSight
 
-**پیش از تغییر نرم‌افزار، فرصت‌ها و ریسک‌های آن را ببینید.**
+[مستندات فارسی](README.fa.md) · [Two-minute walkthrough (Persian)](docs/DEMO.md)
 
-TwinSight نمونهٔ نمایشی دوقلوی نرم‌افزاری سازمان است: یک تغییر پیشنهادی را روی دانش مشترک سازمان بررسی می‌کنیم تا اثر آن بر سرویس‌ها، مشتری و کسب‌وکار روشن شود. هدف محصول آینده، دریافت پیوستهٔ بک‌لاگ، تیکت، کد و دادهٔ عملیاتی و تحلیل فرصت و ریسک با AI و ارجاع به شواهد است.
+**Explore the impact of a software change before you ship it.** TwinSight is an interactive proof of concept built by BridgeX for Chargoon’s Pol innovation event. It gives a team one place to trace service dependencies, compare rollout options, and record a decision.
 
-## این MVP چه کاری انجام می‌دهد؟
+## What the demo shows
 
-- سه سناریوی آماده: خرید بدون ثبت‌نام، رفع پرداخت تکراری و جست‌وجوی سریع‌تر.
-- نمایش وابستگی‌ها و مسیر اثر روی شش بخش نرم‌افزار فروشگاه ساختگی «سپهر تجارت».
-- مقایسهٔ انتشار کامل، شروع محدود و گسترش، و تعویق سه‌ماهه.
-- جداسازی منفعت ناخالص، هزینهٔ ساخت و اجرا و بازهٔ منفعت خالص.
-- نمایش ریسک‌ها، شواهد، اطلاعات موردنیاز و معیار توقف.
-- ورود یک تیکت ساختگی و محاسبهٔ دوبارهٔ تحلیل ثبت‌شده با نسخهٔ تازهٔ دانش سازمان.
-- ثبت تصمیم اولیهٔ انسان در حافظهٔ صفحه و دریافت گزارش JSON یا چاپ مرورگر.
+Start with the **guest checkout** scenario for a fictional online store. Trace how making an account optional affects orders and payments, and open the sample evidence behind those dependencies. Compare a full rollout with a limited pilot and a three-month deferral. The decision view separates expected benefits, delivery and operating costs, risks, and stop criteria.
 
-**تمام داده‌ها، رابطه‌ها، هزینه‌ها، شاخص‌ها و بازه‌ها فرضی‌اند.** هیچ LLM، اتصال زنده، تحلیل معنایی متن یا مدل پیش‌بینی آموزش‌دیده اجرا نمی‌شود. شاخص ریسک احتمال خرابی نیست. یادداشت کاربر فقط در گزارش ثبت می‌شود. بازهٔ منفعت، تحلیل حساسیت با ضرایب فرضی است و بازهٔ اطمینان آماری نیست. زیان اختلال و هزینهٔ اشتراک TwinSight در محاسبه نیامده‌اند.
+Then import a **simulated payment-gateway ticket**. The app creates a new revision of the knowledge model and recalculates the last submitted analysis. Record a provisional decision and export it as JSON or print it from the browser. The demo also includes duplicate payments and faster search scenarios.
 
-## اجرا
+## What’s implemented
 
-Node.js 22 یا جدیدتر کافی است؛ وابستگی npm نداریم.
+The browser workflow, dependency map, rule-based calculations, knowledge revisions, and report export all work locally. The app uses plain HTML, CSS, and JavaScript with a Persian right-to-left interface. Node.js serves and packages the site, and runs its tests. There are no npm dependencies, accounts, databases, or external services.
+
+**All scenarios, source records, and numbers are synthetic.** The app does not connect to live tickets, code, or telemetry. It does not run an LLM or a trained prediction model. The risk score is an illustration, not a probability of failure. The benefit range comes from varying assumptions, not statistical confidence bounds. This prototype shows how that decision workflow could work; it does not claim to predict production outcomes.
+
+## Run locally
+
+Requires **Node.js 22+**.
 
 ```bash
 npm run dev
 ```
 
-http://localhost:8080 را باز کنید. برای پورت دیگر:
+Open [http://localhost:8080](http://localhost:8080). The demo runs offline after cloning; no API keys or secrets are needed. Use **نمایش ایده** in the UI for the guided tour, or follow the [written walkthrough](docs/DEMO.md).
 
 ```bash
-npm run dev -- --port 8081
+npm test       # Calculation, input validation, and knowledge-update tests
+npm run build  # Static files in dist/
 ```
 
-اگر Python موجود است، برای نمایش بدون Node:
+Read the [architecture notes](docs/ARCHITECTURE.md) for calculation assumptions or the [deployment guide](docs/DEPLOYMENT.md) for static and Docker packaging. No verified hosted demo is linked here.
 
-```bash
-python3 -m http.server 8080 --bind 127.0.0.1 --directory public
-```
+## Team
 
-فایل HTML را مستقیم با `file://` باز نکنید؛ ماژول و JSON به HTTP نیاز دارند. فونت و همهٔ فایل‌ها محلی‌اند؛ پس از دریافت فایل‌ها، اجرای محلی اینترنت نمی‌خواهد.
-
-## مسیر دمو، حدود دو دقیقه
-
-1. سناریوی «خرید بدون ثبت‌نام» را مرور کنید: فرصت خرید بیشتر، همراه با ریسک سفارش و پرداخت.
-2. مسیر اثر را در نقشه ببینید و شاهد وابستگی سفارش را باز کنید.
-3. انتشار کامل را با شروع محدود مقایسه کنید؛ منفعت پایلوت دیرتر حاصل می‌شود.
-4. در «دانش سازمان»، «ورود تیکت نمونه» را بزنید؛ مدل و تحلیل به نسخهٔ ۲ می‌روند.
-5. به بررسی تغییر برگردید؛ شاهد جدید و تغییر شاخص را ببینید.
-6. تصمیم اولیه را ثبت کنید و گزارش تصمیم را دریافت کنید.
-
-«نمایش ایده» همین مسیر را با یک راهنمای پنج‌مرحله‌ای اجرا می‌کند؛ آغاز راهنما دمو را بازنشانی می‌کند. تغییر سناریو، تنظیمات و تصمیم قبلی را پاک می‌کند. با ویرایش فرم، نتیجهٔ قبلی علامت می‌خورد تا دوباره بررسی شود. با ورود تیکت، آخرین درخواست ثبت‌شده محاسبه می‌شود؛ تنظیمات ارسال‌نشدهٔ فرم حفظ می‌شوند.
-
-## ساخت، آزمون و بستهٔ استقرار
-
-```bash
-npm test
-npm run build
-npm run preview
-npm run package
-```
-
-- `dist/`: فایل‌های استاتیک؛ محتوای همین پوشه را در ریشهٔ هاست قرار دهید.
-- `release/TwinSight-static.zip`: فایل‌های آمادهٔ میزبانی استاتیک؛ `index.html` در ریشهٔ ZIP است.
-- `release/TwinSight-runflare.zip`: بستهٔ دارای Dockerfile برای استقرار Docker در رانفلر یا میزبان سازگار.
-
-سایت در زیرمسیر هم کار می‌کند؛ فایل‌ها نسبی و مسیر صفحه‌ها از نوع hash هستند. هیچ API، دیتابیس، secret یا سرویس خارجی برای اجرای دمو لازم نیست. Docker فقط روش بسته‌بندی میزبانی است و به محصول قابلیت تازه‌ای اضافه نمی‌کند.
-
-برای گزینهٔ ایرانی و محدودیت‌های پلن رایگان، [راهنمای استقرار](docs/DEPLOYMENT.md) را بخوانید. GitHub Pages در این پروژه فعال نمی‌شود.
-
-## ساختار
-
-- `public/`: رابط فارسی RTL با فونت محلی Vazirmatn، سناریوها و موتور قواعد ثابت.
-- `scripts/`: سرور محلی، build و بسته‌بندی ZIP بدون وابستگی.
-- `tests/engine.test.mjs`: محاسبات اقتصادی، حدود ورودی، استقلال نتیجه‌ها و به‌روزرسانی مرتبط.
-- `Dockerfile`: میزبانی سبک با Node استاندارد روی پورت ۸۰۸۰.
-- `docs/`: معماری، طراحی، استقرار، دمو و وضعیت بررسی.
-
-نتیجه‌ها و تصمیم‌ها فقط در حافظهٔ همان صفحه‌اند؛ با reload یا بازنشانی حذف می‌شوند. هیچ دادهٔ واقعی یا محرمانه وارد نمونه نشده است.
+BridgeX built TwinSight as a team MVP. **Ali Jafari** coordinated the team and contributed to the documentation and event presentation. **Bahar Orouji** led prototype development.
