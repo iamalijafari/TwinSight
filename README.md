@@ -1,6 +1,6 @@
 # TwinSight
 
-[مستندات فارسی](README.fa.md) · [Two-minute walkthrough (Persian)](docs/DEMO.md)
+[Live demo (Persian)](https://twinsight.pages.dev/) · [مستندات فارسی](README.fa.md) · [Two-minute walkthrough (Persian)](docs/DEMO.md)
 
 **Explore the impact of a software change before you ship it.** TwinSight is an interactive proof of concept built by BridgeX for Chargoon’s Pol innovation event. It gives a team one place to trace service dependencies, compare rollout options, and record a decision.
 
@@ -31,7 +31,7 @@ npm test       # Calculation, input validation, and knowledge-update tests
 npm run build  # Static files in dist/
 ```
 
-Read the [architecture notes](docs/ARCHITECTURE.md) for calculation assumptions or the [deployment guide](docs/DEPLOYMENT.md) for static and Docker packaging. No verified hosted demo is linked here.
+Read the [architecture notes](docs/ARCHITECTURE.md) for calculation assumptions or the [deployment guide](docs/DEPLOYMENT.md) for static and Docker packaging.
 
 ## Team
 
