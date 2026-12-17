@@ -1,6 +1,6 @@
 # TwinSight — تیم BridgeX
 
-[English README](README.md)
+[دموی آنلاین](https://twinsight.pages.dev/) · [English README](README.md)
 
 **پیش از تغییر نرم‌افزار، فرصت‌ها و ریسک‌های آن را ببینید.**
 
